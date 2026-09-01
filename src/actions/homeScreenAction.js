@@ -11,7 +11,7 @@ import {API_KEY, CATEGORY, COUNTRY_CODE} from '../config';
 export const getHeadlines = () => async (dispatch) => {
   setLoading();
   fetch(
-    `http://newsapi.org/v2/top-headlines?country=${COUNTRY_CODE}&category=${CATEGORY}&apiKey=${API_KEY}`,
+    `https://newsapi.org/v2/top-headlines?country=${COUNTRY_CODE}&category=${CATEGORY}&apiKey=${API_KEY}`,
   )
     .then((res) => res.json())
     .then((data) => {
@@ -26,7 +26,7 @@ export const getSearchData = (text) => async (dispatch) => {
   dispatch(setLoading());
 
   fetch(
-    `http://newsapi.org/v2/everything?q=${text}&from=2020-07-17&sortBy=publishedAt&apiKey=${API_KEY}`,
+    `https://newsapi.org/v2/everything?q=${text}&from=2020-07-17&sortBy=publishedAt&apiKey=${API_KEY}`,
   )
     .then((res) => res.json())
     .then((data) => {
@@ -48,7 +48,7 @@ export const getSourceData = (sourceId) => async (dispatch) => {
     dispatch(setLoading());
 
     const res = await fetch(
-      `http://newsapi.org/v2/top-headlines?sources=${sourceId}&apiKey=${API_KEY}`,
+      `https://newsapi.org/v2/top-headlines?sources=${sourceId}&apiKey=${API_KEY}`,
     );
     const data = await res.json();
     dispatch({
